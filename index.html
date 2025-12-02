@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio — Dimitri Nhanala</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg1: #060d1a;
+  --bg2: #0d1f33;
+  --accent: #17e9f8;
+  --muted: #dde3e4;
+  --white: #eef6ff;
+  --glass: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.18);
+  --font-big: 1.25rem;
+}
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #143060, #060d1a);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  font-size: var(--font-big);
+  overflow-x: hidden;
+}
+.particles {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(3px 3px at 20% 30%, rgba(255,255,255,0.28), transparent),
+    radial-gradient(3px 3px at 80% 70%, rgba(255,255,255,0.22), transparent),
+    radial-gradient(3px 3px at 40% 60%, rgba(255,255,255,0.15), transparent),
+    radial-gradient(1200px 600px at center, rgba(100,255,218,0.06), transparent);
+  animation: moveStars 5s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+@keyframes moveStars {from{transform:translateY(0);}to{transform:translateY(100px);}}
+
+header {position:sticky;top:0;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(12px);background:rgba(0,0,0,0.25);border-bottom:1px solid var(--glass-border);z-index:100;}
+
+.logo h1{margin:0;font-size:2rem;letter-spacing:2px;}
+.logo span{font-size:.95rem;color:var(--muted);}
+
+.nav
+{
+  display:flex;gap:12px;align-items:center;
+}
+.nav label
+{
+  cursor:pointer;padding:10px 16px;color:var(--muted);font-weight:600;transition:.3s ease;border-radius:6px;font-size:1.1rem;
+}
+.nav label:hover
+{
+  color:var(--accent);background:rgba(255,255,255,0.05);transform:scale(1.08);
+}
+#hamburger{
+  display:none;flex-direction:column;gap:4px;cursor:pointer;
+}
+#hamburger span{
+  display:block;width:25px;height:3px;background:var(--accent);border-radius:2px;transition:.3s;
+}
+.nav.active{
+  display:flex;flex-direction:column;position:absolute;top:70px;right:30px;background:rgba(0,0,0,0.8);padding:20px;border-radius:10px;
+}
+main{
+  max-width:1150px;margin:auto;padding:30px;margin-top:20px;
+}
+            .page{
+              display:none;opacity:0;transform:translateY(35px);animation:fadeUp .7s ease forwards;
+            }
+
+@keyframes fadeUp
+{100%{opacity:1;transform:translateY(0);}}
+input#inicio:checked ~ main #pg-inicio,input#sobremim:checked ~ main #pg-sobremim,input#projetos:checked ~ main #pg-projetos,input#galeria:checked ~ main #pg-galeria,input#contactos:checked ~ main #pg-contactos{display:block;}
+
+.hero{display:flex;justify-content:space-between;align-items:center;gap:50px;margin-top:40px;}
+
+.title{font-size:2rem;}
+
+.name{
+  font-size:2.8rem;font-weight:700;margin:10px 0;animation:typeEffect 4s infinite alternate;white-space:nowrap;overflow:hidden;border-right:3px solid var(--accent);}
+
+  @keyframes typeEffect{0%{width:0;}50%{width:320px;}100%{width:0;}}
+.subtitle{
+  color:var(--muted);font-size:1.3rem;}
+
+.profile-frame{
+  width:330px;height:330px;border-radius:50%;overflow:hidden;border:4px solid var(--accent);box-shadow:0 0 40px var(--accent);animation:glowPulse 3s ease-in-out infinite;}
+
+  @keyframes glowPulse
+  {0%{box-shadow:0 0 25px var(--accent);}50%{box-shadow:0 0 80px var(--accent);}100%{box-shadow:0 0 25px var(--accent);}}
+
+  .profile-frame 
+img{
+  width:100%;height:100%;object-fit:cover;transition:.4s;}
+.profile-frame img:hover{
+  transform:scale(1.05);
+text-align: right;
+}
+.glass{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glass-border);border-radius:16px;padding:22px;box-shadow:0 0 30px rgba(0,0,0,.45);transition:.4s ease;}
+
+.glass:hover{transform:translateY(-12px) scale(1.05);box-shadow:0 0 50px rgba(100,255,218,0.2);}
+
+.cards{margin-top:25px;display:grid;gap:25px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+
+.project-hero{width:100%;height:170px;background-size:cover;background-position:center;border-radius:120px;margin-bottom:15px;transition:.4s;}
+
+.project-hero:hover{transform:scale(1.08);box-shadow:0 0 35px var(--accent);}
+
+.gallery-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+
+.gallery-grid img{width:100%;height:200px;object-fit:cover;border-radius:12px;transition:.4s;animation:float 2.5s ease-in-out infinite;}
+
+@keyframes float{50%{transform:translateY(-8px);}}
+
+.gallery-grid img:hover{transform:scale(1.1);box-shadow:0 0 35px var(--accent);}
+
+.contact-form input,.contact-form textarea{padding:14px;border-radius:8px;border:none;margin-bottom:14px;width:100%;font-size:1rem;}
+
+.contact-form button{background:var(--accent);color:#001f16;border:none;padding:15px;font-weight:700;border-radius:10px;cursor:pointer;transition:.4s;font-size:1.1rem;}
+
+.contact-form button:hover{
+  transform:scale(1.05);box-shadow:0 0 30px var(--accent);
+}
+
+.socials
+{
+  position:fixed;left:20px;bottom:50px;display:flex;flex-direction:column;gap:18px;z-index:200;
+}
+
+.socials a
+{
+  width:60px;height:60px;background:var(--glass);border-radius:50%;border:2px solid var(--accent);display:flex;justify-content:center;align-items:center;box-shadow:0 0 18px var(--accent);transition:.3s;}
+
+.socials a:hover
+{
+  transform:scale(1.15);background:var(--accent);
+}
+
+.socials img{width:35px;}
+
+footer{text-align:center;padding:25px;margin-top:60px;color:var(--muted);font-size:1.1rem;}
+
+@media(max-width:900px){
+
+  .hero{flex-direction:column;align-items:center;}
+  .profile-frame{margin-top:20px;}
+  #hamburger{display:flex;}
+  .nav{display:none;}
+}
+</style>
+</head>
+<body>
+
+<input type="radio" name="tabs" id="inicio" checked hidden>
+<input type="radio" name="tabs" id="sobremim" hidden>
+<input type="radio" name="tabs" id="projetos" hidden>
+<input type="radio" name="tabs" id="galeria" hidden>
+<input type="radio" name="tabs" id="contactos" hidden>
+
+<header>
+  <div class="logo">
+    <h1>DIMITRI</h1>
+    <span>TSI-20 • Estudante do ITC</span>
+  </div>
+  <div id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <nav class="nav">
+    <label for="inicio">Início</label>
+    <label for="sobremim">Sobre Mim</label>
+    <label for="projetos">Projetos</label>
+    <label for="galeria">Galeria</label>
+    <label for="contactos">Contactos</label>
+  </nav>
+</header>
+
+<div class="particles"></div>
+
+<div class="socials">
+  <a href="https://wa.me/258869396643" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/5969/5969035.png"></a>
+  <a href="https://instagram.com/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png"></a>
+</div>
+
+<main>
+  <section id="pg-inicio" class="page hero">
+    <div class="intro">
+      <h1 class="name">Dimitri Antonio Nhanala </h1>
+      <p class="subtitle">Estudante de Informática no ITC</p>
+    </div>
+    <div class="profile-frame"><img src="./assets/imagens/1762931389206.png" class="clickable"></div>
+  
+  </section>
+
+  <section id="pg-sobremim" class="page">
+    <h2 class="title highlight">Sobre Mim</h2>
+    <p class="text">Sou estudante da turma TSI-20 no Instituto de Transportes e Comunicações, no curso de Informatica: redes e desenvolvimento de software. Gosto de transformar ideias em soluções práticas e aprender continuamente. é de salientar que esse é o primeiro ano estudando no ITC já venho aprendendo e praticando muito sobre aquilo que é a minha formação </p>
+    <h3 class="highlight">Habilidades</h3>
+    <ul class="skills-list">
+      <li>Montagem e manutenção de hardware</li><br>
+      <li>Configuração de redes e diagnóstico</li><br>
+      <li>Desenvolvimento de software</li><br>
+      <li>Gestão de pequenos projetos</li><br>
+      <li>Atendimento técnico ao cliente</li>
+    </ul>
+    <a href="./assets/CV-Dimitri.pdf" class="cv-btn" download target="_blank" style="font-size:1.3rem;padding:12px 22px;border-radius:12px;color:#001f15;background:var(--accent);font-weight:700;text-decoration:none;display:inline-block;margin-top:25px;">Baixar CV</a>
+  </section>
+
+  <section id="pg-projetos" class="page">
+    <h2 class="title highlight">Projetos</h2>
+    <div class="cards">
+      <div class="card glass"><div class="project-hero clickable" style="background-image:url('assets/imagens/IMG-20251103-WA0039.jpg')"></div><h3>Sistema de Inventário — ITC</h3><p>Software para gestão e monitorização de equipamentos do instituto.</p></div>
+      <div class="card glass"><div class="project-hero clickable" style="background-image:url('assets/imagens/IMG-20251103-WA0034.png')"></div><h3>Sala de Hardware</h3><p>Documentação e organização completa da montagem da sala.</p></div>
+      <div class="card glass"><div class="project-hero clickable"></div><h3>sem prj</h3><p>.</p></div>
+    </div>
+  </section>
+
+  <section id="pg-galeria" class="page">
+    <h2 class="title highlight">Galeria</h2>
+    <div class="gallery-grid">
+      <img src="./assets/imagens/IMG-20251103-WA0035.png" class="clickable">
+      <img src="./assets/imagens/IMG-20251103-WA0038.png" class="clickable">
+      <img src="./assets/imagens/IMG-20251031-WA0020.png" class="clickable">
+      <img src="./assets/imagens/IMG-20251103-WA0034.png" class="clickable">
+        <img src="./assets/imagens/2.png" class="clickable">
+        <img src="./assets/imagens/1.png" class="clickable">
+        <img src="./assets/imagens/4.png" class="clickable">
+        <img src="./assets/imagens/5.png" class="clickable">
+        <img src="./assets/imagens/3.png" class="clickable">
+        <img src="./assets/imagens/6.png" class="clickable">
+          
+  
+          
+     
+  </section>
+
+  <section id="pg-contactos" class="page">
+    <h2 class="title highlight">Contactos</h2>
+    <div class="contact-box glass">
+      <p>Email: <strong>nhanaladimitri@gmail.com</strong></p>
+      <p>Telefone: <strong>+258 86 939 6643</strong></p>
+      <p>Localização: Maputo, Moçambique</p>
+      <form class="contact-form" action="mailto:nhanaladimitri@gmail.com" method="POST" enctype="text/plain">
+        <input type="text" name="nome" placeholder="Seu nome" required>
+        <input type="email" name="email" placeholder="Seu email" required>
+        <textarea name="mensagem" rows="4" placeholder="Mensagem..." required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>2025 Dimitri — Portfólio</footer>
+
+<script>
+const hamburger = document.getElementById("hamburger");
+const nav = document.querySelector(".nav");
+hamburger.addEventListener("click",()=>{nav.classList.toggle("active");hamburger.classList.toggle("open");});
+
+document.querySelectorAll(".clickable").forEach(el=>{
+  el.addEventListener("dblclick", ()=>{
+    const src = el.tagName==="IMG"?el.src:el.style.backgroundImage.slice(5,-2);
+    const overlay = document.createElement("div");
+    overlay.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);display:flex;justify-content:center;align-items:center;z-index:9999;cursor:pointer;";
+    const img = document.createElement("img");
+    img.src=src;
+    img.style.cssText="max-width:90%;max-height:90%;box-shadow:0 0 50px var(--accent);border-radius:12px;";
+    overlay.appendChild(img);
+    overlay.addEventListener("click",()=>overlay.remove());
+    document.body.appendChild(overlay);
+  });
+});
+</script>
+</body>
+</html>
